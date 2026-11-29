@@ -1,0 +1,12 @@
+; 1 + 1 = 2 on Church numerals, by computation. No assumptions.
+(def Nat Prop (forall (N Prop) (-> (-> N N) N N)))
+(def Eq (forall (A Prop) (-> A A Prop))
+  (lam (A Prop) (lam (x A) (lam (y A)
+    (forall (P (-> A Prop)) (-> (P x) (P y)))))))
+(def one Nat (lam (N Prop) (lam (f (-> N N)) (lam (x N) (f x)))))
+(def two Nat (lam (N Prop) (lam (f (-> N N)) (lam (x N) (f (f x))))))
+(def add (-> Nat Nat Nat)
+  (lam (m Nat) (lam (n Nat) (lam (N Prop) (lam (f (-> N N))
+    (lam (x N) (m N f (n N f x))))))))
+(theorem one_plus_one (Eq Nat (add one one) two)
+  (lam (P (-> Nat Prop)) (lam (h (P two)) h)))
