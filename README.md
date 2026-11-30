@@ -24,7 +24,7 @@ standard library only, Python 3.9+. The language is specified in
 | `identity` | every proposition implies itself | 15 | nothing |
 | `one-plus-one` | 1 + 1 = 2 | 238 | nothing |
 | `cantor` | Cantor's theorem: no map from A to the predicates on A reaches every predicate | 539 | nothing |
-| `euclid` | there are infinitely many primes | 32,602 | the Peano axioms |
+| `euclid` | there are infinitely many primes | 25,439 | the Peano axioms |
 | `fermat` | Fermat's little theorem: for prime p, aᵖ = a + p·k for some k | 1,053,776 | the Peano axioms |
 
 Here's what the proofs look like. Each image is the complete proof file, shrunk
